@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คอร์ส AI ครูเมย์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: bright, sweet and friendly like ครูเมย์ herself, honest, no dream-selling
+   IDEA   a sunny park day: sky, grass and daisies from her own photo, with LINE chat bubbles
+   PICTURE ครูเมย์'s photo in a rounded arch window ringed with daisies, a chat sticker popping in
+   COLOUR sky blue and white ground, fresh grass green band, daisy yellow and sweet pink accents, LINE green buttons
+   TYPE   Mali 700 (rounded, cute Thai) for headings, IBM Plex Sans Thai for text
+   LAYOUT laptop: title and CTA left, photo arch right over a grass hill; phone: title, photo, CTA stacked */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#2d2a3a;--soft:#655f73;
+--sun:#f0478a;--sun2:#ffe6f0;--panel:#f3faff;--line:#dfeaf3;
+--sky:#c9ecff;--grass:#8fd16a;--daisy:#ffd23f;
+--plum:#2f8f4e;
+--go:#06c755;--go2:#05a647}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mali,"IBM Plex Sans Thai",sans-serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.8vw,52px)}
+h2{font-size:clamp(27px,3.4vw,38px);margin-bottom:14px}
+h3{font-size:20px;font-weight:500}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
+.sub{color:var(--soft);max-width:42em}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:Mali,sans-serif;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
+.logo b{color:var(--sun)}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--go);color:#fff;font:600 17px/1.2 "IBM Plex Sans Thai",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--go2);transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.sm{min-height:40px;padding:8px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--go);background:transparent}
+.btn svg{width:22px;height:22px;flex:none}
+.hero{background:linear-gradient(180deg,#bfe7ff 0%,#e6f6ff 70%,#f6fcff 100%);color:var(--ink);padding-bottom:0;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .txt{padding-bottom:clamp(40px,6vw,84px)}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:34em;margin:18px 0 26px;opacity:.96}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:#fff;box-shadow:0 2px 0 #d5e9f5;border-radius:999px;padding:5px 14px;font-size:15px;white-space:nowrap}
+.scene{position:relative;aspect-ratio:1/1;max-height:540px;width:100%}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.pending{display:inline-block;border:1.5px dashed currentColor;border-radius:8px;padding:0 8px;font-size:.85em;opacity:.85}
+.bundle{background:var(--plum);color:#fff}
+.bundle .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bundle p{color:#eefbe9}
+.split{display:grid;gap:10px}
+.split div{border-radius:14px;padding:14px 18px;background:rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.split s{opacity:.7;white-space:nowrap}
+.split .one{background:var(--sun);font-weight:600}
+.split .lbl{font-size:14px;color:#dff5d6;margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px}
+.topic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:center;font-weight:600}
+.topic .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sun2);color:var(--sun);font:700 17px/38px Mali,sans-serif;text-align:center}
+.topic.hot{background:var(--sun);border-color:var(--sun);color:#fff}
+.topic.hot .n{background:#fff}
+.topic small{display:block;font-weight:400;font-size:14px;opacity:.9}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ai{background:var(--panel)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:6px;top:19px;width:14px;height:8px;border-left:3px solid var(--go);border-bottom:3px solid var(--go);transform:rotate(-45deg)}
+.big{font:700 clamp(44px,6vw,64px)/1 Mali,sans-serif;color:var(--sun)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:22px 0}
+.facts>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.facts p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px;align-items:stretch}
+.tier{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tier.rec{border:3px solid var(--sun);position:relative}
+.tag{align-self:flex-start;background:var(--sun);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.amt{font:700 clamp(36px,4vw,44px)/1.1 Mali,sans-serif;white-space:nowrap}
+.amt small{font-size:17px;font-weight:500;color:var(--soft)}
+.tier ul{list-style:none;padding:0;margin:0 0 6px;font-size:16px;flex:1}
+.tier li{padding:6px 0 6px 26px;position:relative}
+.tier li::before{content:"";position:absolute;left:3px;top:14px;width:11px;height:6px;border-left:2.5px solid var(--go);border-bottom:2.5px solid var(--go);transform:rotate(-45deg)}
+.tier li.no{color:var(--soft)}
+.tier li.no::before{border:0;width:12px;height:2.5px;background:var(--soft);transform:none;top:16px}
+.price{background:var(--sun2)}
+.bonus{background:var(--plum);color:#fff}
+.bonus .sub{color:#eefbe9}
+.bonus .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px}
+.bonus .card p{color:#eefbe9;font-size:16px;margin:8px 0 0}
+.bonus .card .k{color:#ffe27a;font:700 15px Mali,sans-serif}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--sun);color:#fff;font:700 19px/40px Mali,sans-serif;text-align:center;margin-bottom:12px}
+.step p{color:var(--soft);font-size:16px;margin:6px 0 0}
+.mind{background:var(--panel)}
+.mind ul{padding-left:1.2em;margin:0}
+.mind li{margin-bottom:8px}
+.me{width:100%;max-width:440px;aspect-ratio:1/1;object-fit:cover;border-radius:24px;display:block}
+.photo{aspect-ratio:4/5;border-radius:24px;border:2px dashed var(--line);background:var(--panel);display:grid;place-items:center;text-align:center;color:var(--soft);padding:20px;max-width:420px}
+.photo svg{width:72px;height:72px;stroke:var(--sun);fill:none;stroke-width:1.6;margin:0 auto 10px;display:block}
+.proof{background:var(--sun2)}
+.proof .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.navs{display:flex;gap:8px}
+.navs button{width:46px;height:46px;border-radius:50%;border:2px solid var(--sun);background:var(--bg);color:var(--sun);font:700 22px/1 Mali,sans-serif;cursor:pointer}
+.navs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:22px;scrollbar-width:thin}
+.rv{flex:0 0 clamp(240px,27vw,300px);scroll-snap-align:start;background:var(--bg);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.rv button{all:unset;cursor:zoom-in;display:block;height:360px;overflow:hidden;background:#8aa6d6}
+.rv button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.rv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.rv .cap{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.rv .t{align-self:flex-start;background:var(--sun2);color:var(--sun);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.rv q{font-size:16px;line-height:1.5}
+.rv .fig{font:700 18px Mali,sans-serif;color:var(--sun);margin-top:auto}
+.disc{font-size:14px;color:var(--soft);max-width:52em;margin:6px 0 0}
+.tt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px);max-height:92vh}
+dialog::backdrop{background:rgba(20,8,24,.82)}
+dialog img{display:block;max-width:100%;max-height:86vh;border-radius:14px}
+dialog form{text-align:center;margin-top:10px}
+dialog .x{min-height:44px;padding:8px 22px;border-radius:999px;border:0;background:#fff;color:#2b1630;font:600 16px "IBM Plex Sans Thai",sans-serif;cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sun);font:700 24px/1 Mali,sans-serif}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:10px 0 0}
+.close{background:var(--sun);color:#fff;text-align:center}
+.close p{max-width:32em;margin:12px auto 26px;font-size:19px}
+.lineid{margin-top:16px;font-size:15px}
+footer{background:var(--plum);color:#eefbe9;padding:28px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:7;max-width:min(92vw,460px);background:#2b1630;color:#fff;border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
+#toast small{opacity:.75}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+@keyframes pop{0%,55%{opacity:0;transform:translateY(14px)}70%,100%{opacity:1;transform:none}}
+.notif{animation:pop 3.2s ease-out both}
+@media(prefers-reduced-motion:reduce){.notif{animation:none}html{scroll-behavior:auto}}
+@media(max-width:980px){.links{display:none}}
+@media(max-width:760px){.hero .wrap,.bundle .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.scene{max-width:420px;margin:0 auto}body{padding-bottom:72px}}
+@media(min-width:761px){.float{display:none}}
+
+/* sunny, cute finish */
+h1{color:var(--ink)}
+h1 .hi{display:block;font-size:.5em;color:var(--sun);margin-bottom:6px}
+.btn{box-shadow:0 4px 0 #04a347}
+.btn:hover{box-shadow:0 2px 0 #04a347;transform:translateY(2px)}
+.btn.ghost{box-shadow:none;background:#fff}
+.btn.sm{box-shadow:0 3px 0 #04a347}
+nav{background:rgba(255,255,255,.92)}
+.logo b{color:var(--sun)}
+.logo::before{content:"";display:inline-block;width:20px;height:20px;margin-right:6px;vertical-align:-3px;border-radius:50%;background:radial-gradient(circle,#ffd23f 0 34%,#fff 36% 100%);box-shadow:0 0 0 2px #ffd23f inset,0 0 0 1px #e7eef4}
+.hero p.lead{opacity:1;color:#3f3a4d}
+.split div{border-radius:18px}
+.split .one{background:var(--daisy);color:var(--ink)}
+.topic{border-radius:20px}
+.topic.hot{background:var(--sun);border-color:var(--sun)}
+.card,.step,.tier,.rv{border-radius:24px}
+.tier.rec{border-color:var(--sun);box-shadow:0 10px 0 var(--sun2)}
+.price{background:#fff8dc}
+.proof{background:var(--sun2)}
+.ai{background:var(--panel)}
+.mind{background:#f1fbe9}
+.step .n,.topic .n{font-family:Mali,sans-serif}
+.close{background:linear-gradient(180deg,#bfe7ff,#e6f6ff);color:var(--ink)}
+.close p{color:#3f3a4d}
+.navs button{border-radius:50%}
+.big{color:var(--sun)}
+.facts>div{border-radius:20px}
+.me{border:6px solid #fff;box-shadow:0 0 0 2px var(--line),0 14px 0 var(--sun2)}
+section{position:relative}
+.dz{position:absolute;width:46px;height:46px;pointer-events:none;opacity:.95}
+@media(max-width:760px){.dz{display:none}}
+.nw{white-space:nowrap}
+.tier{transition:border-color .15s,box-shadow .15s,transform .15s;border:3px solid var(--line)}
+.tier:hover,.tier:focus-within{border-color:var(--sun);box-shadow:0 10px 0 var(--sun2);transform:translateY(-4px)}
+.tiers:hover .tier.rec:not(:hover){border-color:var(--line);box-shadow:none}
+@media(prefers-reduced-motion:reduce){.tier:hover,.tier:focus-within{transform:none}}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
+.facts>div{overflow:hidden}
+.facts .big{overflow-wrap:anywhere}
+.qrbox{background:#fff;border-radius:24px;padding:24px;text-align:center;width:min(92vw,380px);color:var(--ink)}
+.qrbox h3{font-family:Mali,sans-serif;font-weight:700;font-size:24px}
+.qrs{color:var(--soft);font-size:15px;margin:6px 0 12px}
+#qr{display:grid;place-items:center;padding:12px;border:3px solid var(--sun2);border-radius:18px;width:max-content;margin:0 auto}
+#qr img,#qr canvas{display:block}
+.qrm{background:var(--sun2);border-radius:14px;padding:10px 12px;font-weight:600;font-size:15px}
+.qra{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.qra .x{border:2px solid var(--line)}
+.cp{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--sun);background:#fff;color:var(--sun);font:600 16px "IBM Plex Sans Thai",sans-serif;cursor:pointer;margin:0 0 12px}
+.cp.ok{background:var(--sun);color:#fff}
+.cp:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#toast .cp{margin:10px 0 0;min-height:40px;font-size:15px}
+.pastenote{font-size:15px;color:var(--soft);max-width:30em;margin:10px 0 0}
+.topic{transition:background .15s,color .15s,border-color .15s,transform .15s}
+.topic:hover{background:var(--sun);border-color:var(--sun);color:#fff;transform:translateY(-3px)}
+.topic:hover .n{background:#fff}
+#topics:hover .topic.hot:not(:hover){background:var(--panel);border-color:var(--line);color:var(--ink)}
+#topics:hover .topic.hot:not(:hover) .n{background:var(--sun2)}
+@media(prefers-reduced-motion:reduce){.topic:hover{transform:none}}
+
+/* brief rewrite */
+.hero h1{font-size:clamp(30px,4.2vw,48px)}
+.lead2{font-size:16px;color:#4a4558;max-width:36em;margin:0 0 16px}
+.hl{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;max-width:30em}
+.hl li{background:#fff;border-radius:14px;padding:8px 12px 8px 36px;position:relative;font-weight:600;font-size:15px;box-shadow:0 2px 0 #d5e9f5}
+.hl li::before{content:"";position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,#ffd23f 0 35%,#fff 37%);box-shadow:0 0 0 2px #ffd23f}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.why{background:#fff}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:24px}
+.compare .col{border-radius:24px;padding:22px 24px}
+.compare .a{background:var(--panel);border:2px dashed var(--line)}
+.compare .b{background:var(--sun2);border:3px solid var(--sun)}
+.compare h3{font-family:Mali,sans-serif;font-weight:700;font-size:22px;margin-bottom:8px}
+.compare ul{margin:0 0 12px;padding-left:1.2em}
+.compare .a p{color:var(--soft);margin:0}
+.compare .b p{font-weight:600;margin:0}
+.quote{font-family:Mali,sans-serif;font-weight:700;font-size:20px;line-height:1.5;color:var(--sun);border-left:5px solid var(--daisy);padding-left:16px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:26px}
+.mod{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px;transition:border-color .15s,transform .15s}
+.mod:hover{border-color:var(--sun);transform:translateY(-3px)}
+.mn{flex:none;width:40px;height:40px;border-radius:50%;background:var(--sun);color:#fff;font:700 18px/40px Mali,sans-serif;text-align:center}
+.mod h3{font-family:Mali,sans-serif;font-weight:700;font-size:19px}
+.mod p{color:var(--soft);font-size:15.5px;margin:6px 0 0}
+.formula{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:30px}
+.formula span{background:var(--daisy);border-radius:999px;padding:8px 18px;font:700 18px Mali,sans-serif}
+.formula b{color:var(--sun);font:700 24px Mali,sans-serif}
+.gem{background:#fff8dc}
+.gemshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gemshots figure{margin:0;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.gemshots .zoom{all:unset;cursor:zoom-in;display:block;height:340px;overflow:hidden}
+.gemshots .zoom:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.gemshots img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gemshots figcaption{padding:10px 14px;font-size:15px;font-weight:600}
+.bundle .lbl{font-size:15px;color:#dff5d6;margin:0 0 8px}
+.road{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px;counter-reset:r}
+.road li{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 16px 12px 48px;position:relative;counter-increment:r}
+.road li::before{content:counter(r);position:absolute;left:12px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--plum);font:700 14px/26px Mali,sans-serif;text-align:center}
+.road li.now{background:var(--daisy);color:var(--ink);font-weight:600}
+.big1{font-family:Mali,sans-serif;font-weight:700;font-size:20px;line-height:1.5;color:#fff}
+.h3b{font-family:Mali,sans-serif;font-weight:700;font-size:22px;margin:28px 0 12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.team div{background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.team b{font-family:Mali,sans-serif;font-size:18px;color:var(--plum)}
+.team span{font-size:15px;color:var(--soft)}
+.bonus .card h3{font-family:Mali,sans-serif;font-weight:700}
+.mindbox{background:#fff;border-radius:24px;padding:24px;border:3px solid var(--daisy)}
+@media(max-width:760px){.compare{grid-template-columns:minmax(0,1fr)}.hl{grid-template-columns:minmax(0,1fr)}.gemshots .zoom{height:260px}}
+
+/* mockup structure */
+.wrap.narrow{max-width:860px}
+.hero .lead{margin:16px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px;max-width:520px}
+.stats div{background:#fff;border-radius:22px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 0 #d5e9f5}
+.stats b{font:700 clamp(26px,3.4vw,34px)/1.2 Mali,sans-serif;color:var(--sun);white-space:nowrap}
+.stats span{font-size:15px;color:var(--soft)}
+.why{background:#fff}
+.ilist{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.ilist li{display:flex;gap:16px;align-items:center}
+.ilist .ic{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center}
+.ilist .ic svg{width:28px;height:28px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ilist.pink .ic{background:var(--sun2)}.ilist.pink .ic svg{stroke:var(--sun)}
+.ilist.green .ic{background:#e6f6df}.ilist.green .ic svg{stroke:#3f9a4f}
+.ilist b{display:block;font:700 clamp(19px,2.2vw,22px)/1.35 Mali,sans-serif}
+.ilist small{display:block;color:var(--soft);font-size:15px;line-height:1.5;margin-top:2px}
+.note2{margin:22px 0 0;font-weight:600;color:var(--sun)}
+.gem{background:#eef7e8}
+.eyebrow{color:#3f8a3f;font-size:16px;margin:0 0 4px}
+.wh{position:relative;aspect-ratio:2/1;border-radius:26px;overflow:hidden;margin:18px 0 14px}
+.wh svg{position:absolute;inset:0;width:100%;height:100%}
+.lead3{font-size:18px;font-weight:600;margin:0 0 8px}
+.proof{background:#fbe6ef}
+.grow{background:#4a8a50;color:#fff}
+.grow p{color:#eef8ea}
+.grow hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:24px 0}
+.grow .yel{font:700 clamp(22px,2.8vw,30px)/1.35 Mali,sans-serif;color:#ffe27a;margin:0 0 16px}
+.tchips{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.tchips li{background:rgba(255,255,255,.14);border-radius:999px;padding:7px 16px;font-size:16px;transition:background .15s,color .15s}
+.tchips li:hover{background:var(--sun);color:#fff}
+.tchips li.hot{background:#ffe27a;color:var(--ink);font-weight:600}
+.tchips:hover li.hot:not(:hover){background:rgba(255,255,255,.14);color:#fff;font-weight:400}
+.tchips li.hot:hover{background:var(--sun);color:#fff}
+.grow .small{font-size:15px;margin:0}
+.small2{font-size:14px;color:var(--soft);margin:18px 0 0}
+.price{background:#fff8dc}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.pc{position:relative;display:flex;flex-direction:column;gap:4px;background:#fff;border:3px solid var(--line);border-radius:24px;padding:20px 22px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s;cursor:pointer}
+.pc b{font:700 19px/1.35 Mali,sans-serif}
+.pa{font:700 clamp(32px,4.4vw,44px)/1.15 Mali,sans-serif;white-space:nowrap}
+.pc small{font-size:15px;color:var(--soft)}
+.pc .mute{font-size:13.5px;opacity:.85}
+.pc.rec{border-color:var(--sun)}.pc.rec .pa{color:var(--sun)}
+.pc .tag{position:absolute;top:-12px;right:16px}
+.pc:hover,.pc:focus-visible{border-color:var(--sun);transform:translateY(-3px);box-shadow:0 8px 0 var(--sun2);outline:none}
+.pgrid:hover .pc.rec:not(:hover){border-color:var(--line);box-shadow:none}
+.close h2{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.dz2{width:40px;height:40px}
+.btn.big{min-width:min(100%,420px);font-size:19px;min-height:56px}
+@media(max-width:600px){.ilist .ic{width:50px;height:50px}.pgrid{gap:10px}.pc{padding:16px}.stats{gap:10px}.ctas .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.pc:hover{transform:none}}
+.ctas .btn.tk svg{width:20px;height:20px}
+.ctas{flex-direction:column;align-items:flex-start}
+.ctas2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,440px)}
+.ctas2 .btn{width:100%;padding-inline:14px;white-space:nowrap}
+.gemrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gemrail figure{flex:0 0 clamp(180px,24vw,220px);margin:0;scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.gemrail .zoom{all:unset;cursor:zoom-in;display:block;height:280px;overflow:hidden}
+.gemrail .zoom:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.gemrail img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.gemrail figcaption{padding:10px 12px;font-size:15px;font-weight:600}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">คอร์ส AI <b>ครูเมย์</b></a>
+  <div class="links"><a href="#why">เรียนอะไร</a><a href="#reviews">รีวิว</a><a href="#support">การดูแล</a><a href="#price">ราคา</a><a href="#faq">คำถาม</a></div>
+  <a class="btn sm js-line" href="#">สมัครทางไลน์</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="txt">
+    <h1><span class="hi">สวัสดีค่ะ ครูเมย์เองค่ะ</span>ไม่ใช่แค่สอนทำคลิป AI แต่สอนทำคลิป AI เพื่อหารายได้</h1>
+    <p class="lead">ทำคลิปเป็น คัดสินค้าเป็น เข้าใจระบบ TikTok และวางแผนการทำงานอย่างมีทิศทาง</p>
+    <div class="stats">
+      <div><b>50+</b><span>บทเรียน AI</span></div>
+      <div><b>8 หัวข้อ</b><span>ความรู้ในคอร์สเดียว</span></div>
+      <div><b>เกือบ 3 ปี</b><span>เรียนรู้ไปด้วยกัน</span></div>
+      <div><b>599.-</b><span>ค่าเรียนเริ่มต้น</span></div>
+    </div>
+    <div class="ctas"><a class="btn js-line" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.8-3.4 7.9-5.9C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>แอดไลน์สอบถามและสมัครเรียน</a><div class="ctas2"><a class="btn ghost" href="#reviews">ดูผลงานนักเรียนจริง</a><a class="btn ghost tk" href="https://www.tiktok.com/@td88999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1c-1.5 0-2.9-.4-4.2-1.2v6.2c0 3.5-2.7 6-6 6s-6-2.6-6-6 2.8-6 6.3-5.9v3.2c-1.7-.2-3.1 1-3.1 2.7 0 1.6 1.3 2.8 2.9 2.8 1.6 0 2.8-1.2 2.8-3V3z"/></svg>TikTok ครูเมย์</a></div></div>
+    <p class="pastenote">กดปุ่มแล้ว ระบบคัดลอกข้อความให้อัตโนมัติ วางในแชทครูเมย์แล้วกดส่งได้เลย</p>
+  </div>
+  <div class="scene" aria-label="รูปครูเมย์ในสวน ล้อมด้วยดอกเดซี่">
+    <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet" role="img">
+      <defs>
+        <symbol id="daisy" viewBox="-20 -20 40 40"><g fill="#fff" stroke="#e7eef4" stroke-width=".8"><ellipse rx="5" ry="12" transform="translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(45) translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(90) translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(135) translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(180) translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(225) translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(270) translate(0 -8)"/><ellipse rx="5" ry="12" transform="rotate(315) translate(0 -8)"/></g><circle r="6.5" fill="#ffd23f"/><circle r="6.5" fill="none" stroke="#f2b600" stroke-width="1.2"/></symbol>
+        <symbol id="heart" viewBox="0 0 20 18"><path d="M10 17S1 11 1 5.5A4.5 4.5 0 0 1 10 3a4.5 4.5 0 0 1 9 2.5C19 11 10 17 10 17z"/></symbol>
+        <clipPath id="arch"><path d="M80 400V170a120 120 0 0 1 240 0v230z"/></clipPath>
+      </defs>
+      <circle cx="330" cy="70" r="34" fill="#fff3b0"/><circle cx="330" cy="70" r="24" fill="#ffe066"/>
+      <g fill="#fff" opacity=".95"><ellipse cx="60" cy="70" rx="38" ry="14"/><ellipse cx="82" cy="60" rx="22" ry="16"/><ellipse cx="292" cy="130" rx="30" ry="11"/></g>
+      <path d="M-20 360Q120 300 220 340T440 330V440H-20z" fill="#8fd16a"/>
+      <path d="M-20 390Q140 350 260 380T440 370V440H-20z" fill="#6fbf4f"/>
+      <path d="M72 404V170a128 128 0 0 1 256 0v234z" fill="#fff"/>
+      <image href="krumay.jpg" x="40" y="40" width="320" height="368" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch)"/>
+      <path d="M80 400V170a120 120 0 0 1 240 0v230" fill="none" stroke="#fff" stroke-width="8"/>
+      <use href="#daisy" x="40" y="250" width="58" height="58" transform="rotate(-12 69 279)"/>
+      <use href="#daisy" x="290" y="300" width="70" height="70"/>
+      <use href="#daisy" x="62" y="340" width="44" height="44"/>
+      <use href="#daisy" x="250" y="360" width="38" height="38"/>
+      <g fill="#ff7fab"><use href="#heart" x="58" y="120" width="22" height="20"/><use href="#heart" x="330" y="200" width="18" height="16"/><use href="#heart" x="84" y="96" width="14" height="13"/></g>
+      <g class="notif">
+        <rect x="214" y="150" width="172" height="58" rx="18" fill="#fff" stroke="#dfeaf3" stroke-width="1.5"/>
+        <path d="M232 208l-6 12 18-12z" fill="#fff"/>
+        <circle cx="240" cy="179" r="13" fill="#06c755"/>
+        <path d="M234 179l4 4 8-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <text font-family="IBM Plex Sans Thai,sans-serif" fill="#2d2a3a"><tspan x="261" y="174" font-size="12" font-weight="600">AI ทำคลิปให้แล้ว</tspan><tspan x="261" y="192" font-size="11">พร้อมปักตะกร้าเลยค่ะ</tspan></text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V14M9 20V10M14 20V12M19 20V6M3 9l5-4 5 3 7-5"/></symbol>
+  <symbol id="i-algo" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 4.5M12 11.5l6 4.5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><rect x="3" y="3" width="9" height="9" rx="2.5"/><rect x="12" y="12" width="9" height="9" rx="2.5"/><path d="M8 12v3a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 3v4M16 5h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6 0 4.3 1.6 4.7 4.5"/></symbol>
+  <symbol id="daisy2" viewBox="-20 -20 40 40"><g fill="#fff" stroke="#f2b600" stroke-width="1"><ellipse rx="5" ry="11" transform="translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(45) translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(90) translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(135) translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(180) translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(225) translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(270) translate(0 -8)"/><ellipse rx="5" ry="11" transform="rotate(315) translate(0 -8)"/></g><circle r="6.5" fill="#ffc21a"/></symbol>
+</svg>
+
+<section class="band why" id="why"><div class="wrap narrow">
+  <h2>ทำคลิปเป็น แล้วทำไมยังขายไม่ได้?</h2>
+  <p class="sub">ทำคลิป AI เป็น กับทำคลิป AI เพื่อหารายได้ เป็นคนละโจทย์กัน AI คือเครื่องมือ แต่ความเข้าใจสินค้า คอนเทนต์ และระบบ TikTok คือสิ่งที่นายหน้าควรมี</p>
+  <ul class="ilist pink">
+    <li><span class="ic"><svg><use href="#i-chart"/></svg></span><div><b>คัดตะกร้า วิเคราะห์แรงซื้อ</b><small>อ่านกราฟ ดูแรงซื้อและการแข่งขัน ไม่ต้องสุ่มสินค้าจนเสียทั้งเวลาและเครดิต AI</small></div></li>
+    <li><span class="ic"><svg><use href="#i-algo"/></svg></span><div><b>เข้าใจอัลกอริทึม TikTok</b><small>รู้ว่าสินค้า คอนเทนต์ และพฤติกรรมผู้ซื้อ ส่งผลต่อการนำส่งคลิปอย่างไร</small></div></li>
+    <li><span class="ic"><svg><use href="#i-video"/></svg></span><div><b>สร้างคอนเทนต์เพื่อการขาย</b><small>เปิดคลิปให้หยุดนิ้ว ป้ายยา เล่าจุดเด่นสินค้า และชวนให้ตัดสินใจซื้อ</small></div></li>
+    <li><span class="ic"><svg><use href="#i-layers"/></svg></span><div><b>คุณภาพควบคู่กับปริมาณ</b><small>คำสั่งประจำช่อง Prompt และ Gem ช่วยลดขั้นตอน ทำงานได้มากขึ้นอย่างคุ้มค่า</small></div></li>
+  </ul>
+  <p class="note2">กว่า 50 บทเรียน AI และยังอัปเดตเพิ่มเติมอย่างต่อเนื่อง</p>
+</div></section>
+
+<section class="band proof" id="reviews"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2>ผลงานจริงจากนักเรียน</h2>
+      <p class="sub" style="margin:0">เรื่องราวที่นักเรียนส่งมาเล่าให้ครูฟัง บางคนไม่เคยใช้ AI มาก่อน บางคนเริ่มจากหลักร้อย กดที่รูปเพื่อดูเต็ม ๆ</p>
+    </div>
+    <div class="navs"><button type="button" id="prev" aria-label="รีวิวก่อนหน้า">‹</button><button type="button" id="next" aria-label="รีวิวถัดไป">›</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="รีวิวนักเรียน"></div>
+  <p class="disc">ผลลัพธ์ของแต่ละคนแตกต่างกัน ขึ้นกับการลงมือทำ ความสม่ำเสมอ และสินค้าที่เลือก ไม่ใช่การรับประกันรายได้</p>
+  <div class="tt">
+    <a class="btn ghost" href="https://www.tiktok.com/@td88999" target="_blank" rel="noopener">ดูตัวอย่างช่องและรีวิวเพิ่มใน TikTok</a>
+    <a class="btn js-line" href="#">อยากเริ่มบ้าง แอดไลน์ครูเมย์</a>
+  </div>
+</div></section>
+<dialog id="qrd" aria-labelledby="qrt"><div class="qrbox">
+  <h3 id="qrt">สแกนเพื่อแอดไลน์ครูเมย์</h3>
+  <p class="qrs">เปิดแอปไลน์ในมือถือ แล้วสแกน QR นี้</p>
+  <div id="qr"></div>
+  <p class="qrs">คัดลอกข้อความนี้ไว้ให้แล้ว วางในแชทครูเมย์ได้เลย</p>
+  <p class="qrm" id="qrmsg"></p>
+  <div class="qra"><a class="btn sm" id="qrlink" href="#" target="_blank" rel="noopener">เปิดลิงก์ไลน์</a><form method="dialog" style="margin:0"><button class="x">ปิด</button></form></div>
+</div></dialog>
+<dialog id="lb"><img id="lbimg" alt=""><form method="dialog"><button class="x">ปิด</button></form></dialog>
+
+<section class="band grow" id="grow"><div class="wrap narrow">
+  <h2>คอร์สเดียวที่เติบโตไปพร้อมกับโลกออนไลน์</h2>
+  <p>เกือบ 3 ปีที่ผ่านมา ไม่ว่าโลกออนไลน์จะเปลี่ยนไปแค่ไหน เราก็เรียนรู้และปรับตัวไปด้วยกัน ช่วงไหนครูทำอะไรแล้วมีรายได้ ครูก็นำความรู้นั้นมาสอนเพิ่ม โดยไม่เคยแยกขายให้นักเรียนต้องจ่ายซ้ำ</p>
+  <hr>
+  <h3 class="yel">เรียนครบ 8 หัวข้อ ไม่ต้องซื้อคอร์สความรู้ใหม่ซ้ำ</h3>
+  <ul class="tchips">
+    <li>ไลฟ์ทิพย์</li><li>คลิปจีน</li><li>การนำเข้าสินค้าจากจีน</li><li>ยิงแอดไลฟ์ GMV Max</li><li>แอฟฟิลิเอต Shopee</li><li>คลิปปักตะกร้าสายขาว</li><li class="hot">AI ปักตะกร้า</li><li>รีรัน</li>
+  </ul>
+  <p class="small">ถือว่าเราลงเรือลำเดียวกันแล้ว ก็ช่วยกันพายไปด้วยกัน ด้วยความเป็นกัลยาณมิตร บนพื้นฐานของความจริง ไม่ขายฝัน</p>
+</div></section>
+
+<section class="band" id="support"><div class="wrap narrow">
+  <h2>เราไม่ได้ปล่อยให้คุณเรียนคนเดียว</h2>
+  <ul class="ilist green">
+    <li><span class="ic"><svg><use href="#i-headset"/></svg></span><div><b>ทีมแอดมินและ IT</b><small>ปรึกษาครูเมย์ได้โดยตรง มีแอดมินตอบเรื่องบทเรียน ทีม IT ดูแลเรื่องโปรแกรม และทีมดูแลระบบ Gem</small></div></li>
+    <li><span class="ic"><svg><use href="#i-spark"/></svg></span><div><b>Prompt และเว็บไซต์ Gem ของเรา</b><small>คำสั่ง AI พร้อมตัวอย่างภาพ และเว็บไซต์รวม Gem ช่วยคิดคำสั่ง ลดขั้นตอนการทำงาน</small></div></li>
+    <li><span class="ic"><svg><use href="#i-shield"/></svg></span><div><b>ช่วยดูปัญหาการละเมิด</b><small>แนวทางแก้ไขและการยื่นอุทธรณ์ ในกลุ่มยิ่งให้ยิ่งได้</small></div></li>
+    <li><span class="ic"><svg><use href="#i-chart"/></svg></span><div><b>คัดสินค้าที่มีแรงซื้อทุกสัปดาห์</b><small>จากกราฟและข้อมูลเชิงลึกของ Kalodata ไม่ต้องสุ่มหาสินค้าเองทั้งหมด</small></div></li>
+    <li><span class="ic"><svg><use href="#i-users"/></svg></span><div><b>กลุ่มเทรนมือใหม่และเพื่อนร่วมทาง</b><small>สังคมที่ช่วยกันแบ่งปัน ให้กำลังใจ และไม่หมดไฟระหว่างทาง</small></div></li>
+  </ul>
+  <p class="small2">สิทธิ์เข้ากลุ่มซัพพอร์ตเป็นไปตามแพ็กเกจที่เลือก</p>
+</div></section>
+
+<section class="band price" id="price"><div class="wrap narrow">
+  <h2>เลือกแบบที่เหมาะกับคุณ</h2>
+  <div class="pgrid">
+    <a class="pc js-line" href="#" data-msg="สวัสดีครูเมย์ สนใจเรียนคอร์ส แบบเรียนด้วยตัวเอง 599 บาท"><b>เรียนด้วยตัวเอง</b><span class="pa">599.-</span><small>ครบทุกบทเรียน ปรึกษาครูเมย์ได้</small><small class="mute">ไม่รวมกลุ่มไลน์ เพิ่มทีหลัง 289.-</small></a>
+    <a class="pc rec js-line" href="#" data-msg="สวัสดีครูเมย์ สนใจเรียนคอร์ส แบบพร้อมกลุ่มซัพพอร์ต 888 บาท"><span class="tag">แนะนำ</span><b>พร้อมกลุ่มซัพพอร์ต</b><span class="pa">888.-</span><small>เรียนครบ พร้อมทีมดูแล และกลุ่มซัพพอร์ตทั้งหมด</small></a>
+    <a class="pc js-line" href="#" data-msg="สวัสดีครูเมย์ สนใจเรียนคอร์ส แบบวิดีโอคอลรายหัวข้อ 2,888 บาท"><b>วิดีโอคอลรายหัวข้อ</b><span class="pa">2,888.-</span><small>ครูสอนผ่านวิดีโอคอล หัวข้อละ 2,888</small></a>
+    <a class="pc js-line" href="#" data-msg="สวัสดีครูเมย์ สนใจเรียนคอร์ส แบบวิดีโอคอลแบบเหมา 4,888 บาท"><b>วิดีโอคอลแบบเหมา</b><span class="pa">4,888.-</span><small>เรียนผ่านวิดีโอคอลแบบเหมาเรียน</small></a>
+  </div>
+  <p class="small2" style="text-align:center">จ่ายครั้งเดียว เรียนได้ตลอดชีพ · กดเลือกแบบที่สนใจ ระบบคัดลอกข้อความให้ วางในแชทครูเมย์ได้เลย · โอนเงินผ่านไลน์</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap narrow">
+  <h2>คำถามที่พบบ่อย</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section class="band close"><div class="wrap narrow">
+  <h2>พร้อมพายเรือไปด้วยกันหรือยังคะ <svg class="dz2" aria-hidden="true"><use href="#daisy2"/></svg></h2>
+  <p>ไม่ต้องเก่งตั้งแต่วันแรก ขอแค่พร้อมเรียนรู้และลงมือทำ</p>
+  <a class="btn big js-line" href="#">แอดไลน์พูดคุยกับครูเมย์</a>
+  <p class="pastenote" style="margin-inline:auto">กดปุ่มแล้ว ระบบคัดลอกข้อความให้อัตโนมัติ วางในแชทครูเมย์แล้วกดส่งได้เลย</p>
+  <div class="lineid">ไลน์ไอดี <span class="js-lineid"></span></div>
+</div></section>
+
+
+<footer><div class="wrap">
+  <span>คอร์ส AI กับครูเมย์ · รวมอยู่ในคอร์สอันลิมิตหาเงินออนไลน์</span>
+  <span>ติดต่อสมัครเรียนทางไลน์ <span class="js-lineid"></span></span>
+</div></footer>
+
+<div id="toast" role="status" hidden></div>
+<a class="btn float js-line" href="#">สมัครทางไลน์</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  // ===== ครูเมย์แก้ข้อมูลไลน์ตรงนี้ =====
+  const CONFIG = {
+    // ไลน์ OA (ไอดีขึ้นต้นด้วย @) ใส่ตรงนี้ กดปุ่มแล้วจะเปิดแชทพร้อมพิมพ์ข้อความให้เลย
+    lineOaId: "",  // เช่น @krumayja
+    // ไลน์ส่วนตัว ใส่ลิงก์แอดเพื่อนตรงนี้ ข้อความจะถูกคัดลอกไว้ให้วางในแชท
+    lineUrl: "https://line.me/ti/p/-bngC3FvKc",   // เช่น https://line.me/ti/p/xxxx
+    lineId: ""     // ไลน์ไอดีที่แสดงบนหน้าเว็บ
+  };
+
+
+
+
+
+
+
+
+
+  const faqs = [
+    ["คอร์ส AI แยกซื้อได้ไหม","ไม่แยกขายค่ะ คอร์ส AI รวมอยู่ในคอร์สอันลิมิต สมัครแบบไหนก็ได้เรียนครบ 8 หัวข้อ"],
+    ["599 กับ 888 ต่างกันยังไง","เนื้อหาเรียนเหมือนกันทั้งหมด แบบ 888 ได้เข้ากลุ่มไลน์และกลุ่มซัพพอร์ต มีแอดมินดูแล และได้สินค้าเชิงลึกทุกสัปดาห์ ถ้าเริ่มที่ 599 แล้วอยากเข้ากลุ่มไลน์ทีหลัง จ่ายเพิ่ม 289 บาท"],
+    ["มือใหม่ ไม่เคยใช้ AI เรียนได้ไหม","ได้ค่ะ คำสั่งง่าย สอนเข้าใจง่าย มีตัวอย่างก๊อปวางได้เลย"],
+    ["ต้องจ่ายเพิ่มเมื่อมีบทเรียนใหม่ไหม","ไม่ต้องค่ะ บทเรียนที่ครูลงเพิ่มในบ้านฟ้า นักเรียนได้เรียนตลอดชีพ"],
+    ["ไม่มีคอมเรียนได้ไหม","เรียนได้ค่ะ มีแค่กลุ่มโปรแกรมช่วยทำงานที่ใช้คอมหรือโน้ตบุ๊ก"],
+    ["สมัครเรียนยังไง","กดเลือกแบบที่สนใจหรือกดแอดไลน์ วางข้อความในแชทครูเมย์ ครูส่งเลขบัญชีให้ โอนแล้วส่งสลิปในไลน์ ครูจะพาเข้าเรียนเลย"]
+  ];
+  document.getElementById("faqs").innerHTML = faqs.map(([q,a]) =>
+    `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+  const reviews = [
+    ["r1.jpg","AI ปักตะกร้า","เดือนแรกได้ 831 บาท ค่อยๆ โตจนเดือนที่ 4 ได้ 22,700 บาท ขอบคุณครูเมย์ที่ทำให้ผมสเกลรายได้เพิ่มมาอย่างก้าวกระโดด","เดือน 1 → เดือน 4: 831 → 22,700 บาท"],
+    ["r2.jpg","AI ปักตะกร้า","จากที่ไม่รู้เรื่องอะไรเลย ครูเมย์จับมือสอนให้เป็น ตอนแรกคิดว่าได้วันละ 300 ก็โอเคแล้ว","ค่าคอมโดยประมาณ 68.4K ใน 1 เดือน"],
+    ["r3.jpg","Gem 7","เคยขายเสื้อผ้า ยอดไม่เคยถึงวันละ 100 พอครูเมย์แจก Gem 7 ได้ยอดตั้งแต่วันแรกที่ลง","ค่าคอมโดยประมาณ 100.8K ใน 1 เดือน"],
+    ["r4.jpg","ฟื้นช่อง","ขอบคุณครูเมย์ที่ให้กลับมาฟื้น ปั้น 2 ช่อง ช่องใหม่ลงไปแค่หนึ่งเดือนได้ยอดหลักหมื่น","ช่องใหม่ 1 เดือน ค่าคอมหลักหมื่น"],
+    ["r5.jpg","AI ปักตะกร้า","ปิดยอดแสนอีกเดือน ตอนนี้แบ่งปันสอนญาติทำ ญาติได้วันละพันกว่าทุกวัน ลงคลิปวันละ 10 คลิปขึ้น","ค่าคอมโดยประมาณ 120.5K ใน 1 เดือน"],
+    ["r6.jpg","รายได้หลัก","เข้ากลุ่มกับครูเมย์ไม่ถึงปี ความฝันนี้สำเร็จแล้ว ตอนนี้กลายเป็นรายได้หลักไปแล้วค่ะ","ออกรถคันใหม่ได้"],
+    ["r7.jpg","ไลฟ์ GMV Max","ปิดยอดเมื่อวาน ขอบคุณครูเมย์ที่หาอะไรใหม่ๆ มาให้ทำ 888 ในวันนั้นคุ้มค่าที่สุด","ยอดขายไลฟ์เดียว 71,825 บาท"],
+    ["r8.jpg","รีรัน","เพิ่งลองทำรีรันครั้งแรก ปังมากเลยค่ะ","ยอดขายรีรันครั้งแรก 63,263 บาท"],
+    ["r9.jpg","Gem 7","ต้องยกให้ Gem 7 ครูเมย์เป็นนัมเบอร์วัน ลงคลิปทุกวัน วันละ 7-10 คลิป ลงเองสม่ำเสมอ","ค่าคอมโดยประมาณ 116.1K ใน 1 เดือน"],
+    ["r10.jpg","Gem 7","ครูเมย์ ครั้งแรกที่ได้วันละเท่านี้เลยค่ะ Gem 7","ค่าคอมโดยประมาณ 4.6K ใน 1 วัน"],
+    ["r11.jpg","คัดตะกร้า","จาก 7 ช่องที่เหนื่อยมาก ปรับเหลือ 4 ช่อง ใช้ทริคครูเมย์ ให้ความสำคัญกับตะกร้าสินค้าเป็นอันดับ 1 ยอดโตขึ้นมาก","จาก 30,000 เป็น 50,000+ ต่อเดือน"],
+    ["r12.jpg","Gem 7","ผลประกอบการสัปดาห์นี้ Gem 7 ทั้งหมด ขอบคุณครูเมย์ที่เติมไฟให้ตลอด ทำให้กลับมาทำ TikTok อีกครั้ง","5 ช่อง ใน 1 สัปดาห์"],
+    ["r13.jpg","งานประจำ","ทำงานประจำ ทำคลิปหลังเลิกงาน พอเกิดอุบัติเหตุต้องพักสองเดือน แต่คลิปที่ทำไว้ยังมีเงินเข้าทุกวัน","ค่าคอมโดยประมาณ 37.3K ใน 1 เดือน"],
+    ["r14.jpg","วินัย","ยอมลงทุนกับความรู้ ช่วยย่นระยะเวลาได้จริง แต่คำที่ทำให้ไปได้ไกลคือ วินัย ทำงานประจำและลุยหลังเลิกงานทุกวัน","ค่าคอมโดยประมาณ 27.5K ใน 1 เดือน"],
+    ["r15.jpg","Gem โกดัง","เดือนแรกได้ 484 บาท ขอบคุณครูเมย์ที่คิด Gem โกดังมาให้ ไม่ต้องนั่งตัดต่อคลิปเหมือนเมื่อก่อนแล้ว","ค่าคอมโดยประมาณ 63.3K ใน 1 เดือน"],
+    ["r16.jpg","Gem 7","คิดทำอะไรเพื่อนักเรียนจนมี Gem 7 ที่ปังขนาดนี้ ทำคลิปง่ายขึ้นมาก ไม่เคยได้ยอดขนาดนี้ สังคมในกลุ่มก็ดีมาก","ค่าคอมโดยประมาณ 115.5K ใน 1 เดือน"],
+    ["r17.jpg","Gem","ส่งให้ครูเมย์ดู ให้ครูเมย์มีกำลังใจทำ Gem อยากขอบคุณทุกวันเลย","ค่าคอมโดยประมาณ 8.3K ใน 1 วัน"],
+    ["r18.jpg","คัดตะกร้า","Gem 7 เน้นบอกโปร การกล้าที่จะเปลี่ยนคือสิ่งสำคัญ และสำคัญยิ่งกว่าคือการคัดตะกร้า มีเพื่อนในกลุ่มเป็นแรงบันดาลใจ","ค่าคอมโดยประมาณ 2.6K เกือบเต็มเดือน"],
+    ["r19.jpg","Gem 7","ไม่เคยได้ยอดเยอะขนาดนี้เลยค่ะ วันนี้ดีใจมาก Gem 7 ปังมาก แนะนำน้องสาวมาสมัครเรียนด้วย","ค่าคอมโดยประมาณ 1.0K ใน 1 วัน"],
+    ["r20.jpg","AI ปักตะกร้า","หลักพันมาแล้ว ปลื้มมาก ขอบคุณครูเมย์นะคะ","ค่าคอมโดยประมาณ 2.6K ใน 1 วัน"],
+    ["r21.jpg","มือใหม่","ยอดวันนี้แค่ถึงเที่ยงวัน ครั้งแรกที่ได้ยอดนี้ ขอบคุณครูเมย์และเพื่อนในกลุ่มที่ให้ความรู้และเทคนิค","ค่าคอมโดยประมาณ 1.1K ครึ่งวัน"],
+    ["r22.jpg","ครบ 1 ปี","ทำคลิป AI มาครบ 1 ปี นี่คือของขวัญจากการลงมือทำ อาจไม่ใช่ความสำเร็จที่ยิ่งใหญ่ แต่มีความหมายมากสำหรับคนที่เริ่มจากศูนย์","ออกรถจากการลงมือทำ 1 ปี"]
+  ];
+  const rail = document.getElementById("rail");
+  rail.innerHTML = reviews.map(([f,t,q,fig],i) =>
+    `<figure class="rv" style="margin:0"><button type="button" data-src="reviews/${f}" aria-label="ดูรีวิวที่ ${i+1} แบบเต็ม"><img src="reviews/${f}" alt="แคปแชทรีวิวจากนักเรียน: ${q}" loading="lazy"></button>
+     <figcaption class="cap"><span class="t">${t}</span><q>${q}</q><span class="fig">${fig}</span></figcaption></figure>`).join("");
+  const step = d => { const c = rail.querySelector(".rv"); rail.scrollBy({left: d*((c?c.offsetWidth:280)+16), behavior:"smooth"}); };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  rail.addEventListener("keydown", e => { if (e.key==="ArrowRight") step(1); if (e.key==="ArrowLeft") step(-1); });
+  const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
+  rail.addEventListener("click", e => { const b = e.target.closest("button[data-src]"); if (!b) return;
+    lbimg.src = b.dataset.src; lbimg.alt = b.querySelector("img").alt;
+    if (lb.showModal) lb.showModal(); else window.open(b.dataset.src); });
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+  document.querySelectorAll(".zoom").forEach(b => b.addEventListener("click", () => {
+    lbimg.src = b.dataset.src; lbimg.alt = b.querySelector("img").alt;
+    if (lb.showModal) lb.showModal(); else window.open(b.dataset.src); }));
+  const qrd = document.getElementById("qrd");
+  qrd.addEventListener("click", e => { if (e.target === qrd) qrd.close(); });
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const DEF_MSG = "สวัสดีครูเมย์ สนใจเรียนคอร์ส";
+  const oa = /^@[\w.\-]+$/.test(CONFIG.lineOaId) ? CONFIG.lineOaId : "";
+  const okUrl = /^https:\/\//.test(CONFIG.lineUrl);
+  const linkFor = msg => oa ? "https://line.me/R/oaMessage/" + encodeURIComponent(oa) + "/?" + encodeURIComponent(msg)
+                     : okUrl ? CONFIG.lineUrl : "";
+  const toast = document.getElementById("toast");
+  let tt;
+  const copyText = async (msg, btn) => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(msg); ok = true; } catch (_) {
+      try { const t = document.createElement("textarea"); t.value = msg; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch (_) {}
+    }
+    if (btn) { btn.textContent = ok ? "คัดลอกแล้ว ✓" : "กดค้างที่ข้อความเพื่อคัดลอก"; btn.classList.toggle("ok", ok); }
+  };
+  let curMsg = "";
+  const show = html => { toast.innerHTML = html; toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => toast.hidden = true, 9000); };
+  document.querySelectorAll(".js-line").forEach(a => {
+    const msg = a.dataset.msg || DEF_MSG;
+    const href = linkFor(msg);
+    if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; } else a.href = "#price";
+    a.addEventListener("click", e => {
+      const desktop = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && matchMedia("(pointer:fine)").matches;
+      if (desktop && href) {
+        e.preventDefault();
+        copyText(msg);
+        const q = document.getElementById("qr"); q.innerHTML = "";
+        if (window.QRCode) new QRCode(q, {text: href, width: 220, height: 220, colorDark: "#2d2a3a", colorLight: "#ffffff"});
+        else q.textContent = "เปิดลิงก์ไลน์ด้านล่างได้เลย";
+        curMsg = msg;
+        document.getElementById("qrmsg").textContent = msg;
+        document.getElementById("qrlink").href = href;
+        const d = document.getElementById("qrd");
+        if (d.showModal) d.showModal(); else window.open(href);
+        return;
+      }
+      if (oa) return;
+      copyText(msg);
+      if (!href) { e.preventDefault(); show(`ข้อความที่จะส่งเข้าไลน์:<br><b>${esc(msg)}</b><br><small>ปุ่มนี้จะเปิดไลน์ได้เมื่อใส่ลิงก์ไลน์แล้ว</small>`); }
+      else { curMsg = msg; show(`คัดลอกข้อความแล้ว วางในแชทไลน์ได้เลย<br><b>${esc(msg)}</b>`); }
+    });
+  });
+  if (CONFIG.lineId) document.querySelectorAll(".js-lineid").forEach(e => e.textContent = CONFIG.lineId);
+  else { document.querySelectorAll(".lineid").forEach(e => e.hidden = true);
+         document.querySelectorAll(".js-lineid").forEach(e => { e.innerHTML = '<a href="' + esc(CONFIG.lineUrl) + '" target="_blank" rel="noopener">กดแอดไลน์ครูเมย์</a>'; }); }
+}
+</script>
+</body>
+</html>
